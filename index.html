@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paola Ramírez | CASS Fisioterapia · Bogotá</title>
+  <meta name="description" content="Fisioterapia personalizada en Bogotá. Rehabilitación, dolor crónico, deporte y más. 52 reseñas con 5 estrellas en Google.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0A9E8A;
+      --teal-light: #0DBFA8;
+      --teal-pale: #E6F7F5;
+      --blue: #1A3C6E;
+      --blue-light: #2756A0;
+      --white: #FFFFFF;
+      --off-white: #F8FAFA;
+      --dark: #0D1F1C;
+      --gray: #6B7280;
+      --gray-light: #F3F4F6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(10,158,138,0.12);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .nav-logo-text { line-height: 1.2; }
+    .nav-logo-text strong { font-size: 0.95rem; font-weight: 700; color: var(--dark); display: block; }
+    .nav-logo-text span { font-size: 0.72rem; color: var(--teal); font-weight: 500; letter-spacing: 1px; }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white !important;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      box-shadow: 0 4px 16px rgba(10,158,138,0.3);
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(10,158,138,0.4) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 80px 60px 80px 80px;
+      animation: slideRight 0.8s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal-pale);
+      border: 1px solid rgba(10,158,138,0.2);
+      color: var(--teal);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    .hero-badge span { background: var(--teal); color: white; padding: 2px 8px; border-radius: 100px; font-size: 0.72rem; }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--teal);
+      position: relative;
+    }
+
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--teal), var(--teal-light));
+      border-radius: 2px;
+      opacity: 0.4;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 460px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white; padding: 14px 32px; border-radius: 100px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(10,158,138,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(10,158,138,0.45); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--teal); color: var(--teal);
+      padding: 12px 28px; border-radius: 100px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--teal); color: white; }
+
+    .hero-social {
+      display: flex; align-items: center; gap: 16px;
+    }
+
+    .hero-social span { font-size: 0.8rem; color: var(--gray); font-weight: 500; }
+
+    .social-icons { display: flex; gap: 10px; }
+
+    .social-icon {
+      width: 38px; height: 38px;
+      border: 1.5px solid rgba(10,158,138,0.25);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--teal);
+      text-decoration: none;
+      transition: all 0.2s;
+      background: var(--teal-pale);
+    }
+    .social-icon:hover { background: var(--teal); color: white; border-color: var(--teal); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      height: 100vh;
+      background: linear-gradient(135deg, #E6F7F5 0%, #C8EEE9 50%, #A8E4DC 100%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      animation: fadeIn 1s ease both;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(10,158,138,0.15), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+
+    .hero-main-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      width: 300px;
+      box-shadow: 0 20px 60px rgba(10,158,138,0.15);
+      text-align: center;
+    }
+
+    .hero-main-card .icon-big { font-size: 4rem; margin-bottom: 16px; }
+    .hero-main-card h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+    .hero-main-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+    .floating-cards { display: flex; gap: 16px; }
+
+    .float-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .float-card .fc-icon { font-size: 1.8rem; }
+    .float-card .fc-num { font-size: 1.5rem; font-weight: 800; color: var(--teal); }
+    .float-card .fc-label { font-size: 0.7rem; color: var(--gray); font-weight: 500; }
+
+    .float-badge {
+      position: absolute;
+      background: var(--teal);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(10,158,138,0.4);
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    .float-badge-1 { top: 15%; left: 5%; }
+    .float-badge-2 { bottom: 20%; right: 5%; animation-delay: 1.5s; }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ─── STATS ─── */
+    .stats {
+      background: var(--dark);
+      padding: 50px 80px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      text-align: center;
+      padding: 24px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--teal-light);
+      line-height: 1; margin-bottom: 8px;
+    }
+
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ─── SERVICIOS ─── */
+    .services { padding: 100px 80px; background: var(--off-white); }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 16px;
+    }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--teal); }
+
+    .section-h { font-family: 'Fraunces', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+
+    .services-header { max-width: 1100px; margin: 0 auto 60px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
+    .services-header p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; max-width: 420px; }
+
+    .services-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .service-card {
+      background: white; border-radius: 20px; padding: 40px 36px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(10,158,138,0.12); }
+
+    .sc-icon {
+      width: 56px; height: 56px;
+      background: var(--teal-pale); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 24px;
+    }
+
+    .sc-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--dark); }
+    .sc-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+
+    .sc-tag {
+      display: inline-block; margin-top: 20px;
+      background: var(--teal-pale); color: var(--teal);
+      padding: 4px 12px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 600;
+    }
+
+    /* ─── PROCESO ─── */
+    .process { padding: 100px 80px; background: white; }
+    .process-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+    .process-steps { display: flex; flex-direction: column; gap: 0; }
+
+    .step {
+      display: flex; gap: 24px; padding: 32px 0;
+      border-bottom: 1px solid var(--gray-light);
+      position: relative;
+    }
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--teal-pale); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; flex-shrink: 0;
+    }
+
+    .step.active .step-num { background: var(--teal); color: white; }
+
+    .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .step-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+    .process-visual {
+      background: linear-gradient(135deg, var(--teal-pale), #C8EEE9);
+      border-radius: 28px; padding: 50px 40px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+
+    .process-visual::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(10,158,138,0.2), transparent);
+      border-radius: 50%;
+    }
+
+    .pv-icon { font-size: 5rem; margin-bottom: 20px; display: block; }
+    .pv-title { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+    .pv-sub { font-size: 0.9rem; color: var(--gray); line-height: 1.6; margin-bottom: 32px; }
+
+    .pv-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .pv-chip {
+      background: white; padding: 8px 16px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600; color: var(--teal);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    /* ─── RESEÑAS ─── */
+    .reviews { padding: 100px 80px; background: var(--off-white); }
+    .reviews-header { text-align: center; max-width: 600px; margin: 0 auto 60px; }
+    .reviews-header .section-label { justify-content: center; }
+    .reviews-header .section-label::before { display: none; }
+    .reviews-header p { color: var(--gray); font-size: 0.95rem; margin-top: 12px; }
+
+    .reviews-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .review-card {
+      background: white; border-radius: 20px; padding: 36px;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: box-shadow 0.3s;
+    }
+    .review-card:hover { box-shadow: 0 12px 40px rgba(10,158,138,0.1); }
+
+    .rc-stars { color: #F59E0B; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .rc-text { font-size: 0.88rem; color: var(--gray); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+    .rc-author { display: flex; align-items: center; gap: 12px; }
+    .rc-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .rc-name { font-size: 0.85rem; font-weight: 700; }
+    .rc-source { font-size: 0.72rem; color: var(--gray); }
+
+    .google-strip {
+      max-width: 1100px; margin: 40px auto 0;
+      background: white; border-radius: 16px; padding: 24px 36px;
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid rgba(0,0,0,0.06);
+      flex-wrap: wrap; gap: 20px;
+    }
+
+    .gs-left { display: flex; align-items: center; gap: 16px; }
+    .gs-icon { font-size: 2rem; }
+    .gs-rating { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; color: var(--dark); line-height: 1; }
+    .gs-stars { color: #F59E0B; font-size: 1rem; }
+    .gs-count { font-size: 0.82rem; color: var(--gray); margin-top: 2px; }
+
+    /* ─── CTA ─── */
+    .cta {
+      padding: 100px 80px;
+      background: linear-gradient(135deg, var(--dark) 0%, #0D2E28 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(10,158,138,0.15), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cta-inner { position: relative; z-index: 2; }
+    .cta h2 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3.5rem); color: white; margin-bottom: 20px; }
+    .cta p { color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 480px; margin: 0 auto 40px; line-height: 1.7; }
+
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; color: var(--teal);
+      padding: 16px 36px; border-radius: 100px;
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #25D366; color: white;
+      padding: 16px 36px; border-radius: 100px;
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+      transition: transform 0.2s;
+    }
+    .btn-wa:hover { transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #07120F; padding: 60px 80px 36px;
+    }
+
+    .footer-top {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .fb-name { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 12px; }
+    .fb-sub { font-size: 0.72rem; color: var(--teal-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; display: block; }
+    .fb-desc { font-size: 0.83rem; color: rgba(255,255,255,0.35); line-height: 1.7; margin-bottom: 24px; }
+
+    .footer-social { display: flex; gap: 10px; }
+    .fs-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.06); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; text-decoration: none; color: rgba(255,255,255,0.5);
+      transition: all 0.2s;
+    }
+    .fs-icon:hover { background: var(--teal); color: white; }
+
+    .fc h4 { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 20px; }
+    .fc ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .fc li { font-size: 0.83rem; color: rgba(255,255,255,0.4); }
+    .fc li a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .fc li a:hover { color: var(--teal-light); }
+
+    .footer-bottom {
+      max-width: 1100px; margin: 28px auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: rgba(255,255,255,0.2);
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    /* ─── WA FLOAT ─── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      animation: pulsewa 2.5s infinite;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    @keyframes pulsewa {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%      { box-shadow: 0 6px 40px rgba(37,211,102,0.7); }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideRight { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes fadeIn     { from { opacity:0; } to { opacity:1; } }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 24px 40px; }
+      .hero-right { height: 360px; }
+      .stats { grid-template-columns: repeat(2,1fr); padding: 40px 24px; }
+      .services, .process, .reviews, .cta { padding: 70px 24px; }
+      .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .process-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🦴</div>
+    <div class="nav-logo-text">
+      <strong>CASS Fisioterapia</strong>
+      <span>Paola Ramírez · Bogotá</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#reseñas">Reseñas</a></li>
+    <li><a href="https://wa.me/573042233234" class="nav-cta">📅 Agenda tu cita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span>5★</span> 52 reseñas verificadas en Google
+    </div>
+    <h1>Tu cuerpo merece<br>la mejor <em>fisioterapia</em></h1>
+    <p>Rehabilitación personalizada, alivio del dolor y recuperación de movimiento. Atención 100% centrada en ti, en el corazón de Bogotá.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/573042233234" class="btn-primary">📅 Agendar cita gratis</a>
+      <a href="#servicios" class="btn-outline">Ver servicios ↓</a>
+    </div>
+    <div class="hero-social">
+      <span>Síguenos:</span>
+      <div class="social-icons">
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="Facebook">👥</a>
+        <a href="#" class="social-icon" title="TikTok">🎵</a>
+        <a href="https://wa.me/573042233234" class="social-icon" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="float-badge float-badge-1">✅ Fisioterapeuta certificada</div>
+    <div class="hero-visual">
+      <div class="hero-main-card">
+        <div class="icon-big">🏃</div>
+        <h3>Recupera tu movimiento</h3>
+        <p>Tratamientos personalizados para que vuelvas a hacer lo que amas, sin dolor.</p>
+      </div>
+      <div class="floating-cards">
+        <div class="float-card">
+          <div class="fc-icon">⭐</div>
+          <div class="fc-num">5.0</div>
+          <div class="fc-label">Calificación</div>
+        </div>
+        <div class="float-card">
+          <div class="fc-icon">👥</div>
+          <div class="fc-num">52</div>
+          <div class="fc-label">Pacientes felices</div>
+        </div>
+        <div class="float-card">
+          <div class="fc-icon">🎯</div>
+          <div class="fc-num">100%</div>
+          <div class="fc-label">Personalizado</div>
+        </div>
+      </div>
+    </div>
+    <div class="float-badge float-badge-2">📍 Bogotá, Colombia</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">52</div>
+    <div class="stat-label">Pacientes reseñas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Calificación Google</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Personalizado</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">+5</div>
+    <div class="stat-label">Años de experiencia</div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="services-header">
+    <div>
+      <div class="section-label">Especialidades</div>
+      <h2 class="section-h">Tratamientos diseñados<br>para tu recuperación</h2>
+    </div>
+    <p>Cada tratamiento es único porque cada cuerpo es diferente. Trabajamos contigo para encontrar el mejor camino.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="sc-icon">🦴</div>
+      <div class="sc-name">Fisioterapia Ortopédica</div>
+      <p class="sc-desc">Lesiones musculares, articulares y óseas. Recuperación post-quirúrgica y manejo del dolor crónico.</p>
+      <span class="sc-tag">Más solicitado</span>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-name">Electroterapia</div>
+      <p class="sc-desc">Técnicas de estimulación eléctrica para acelerar la recuperación y reducir el dolor de manera efectiva.</p>
+      <span class="sc-tag">Resultados rápidos</span>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🏅</div>
+      <div class="sc-name">Fisioterapia Deportiva</div>
+      <p class="sc-desc">Para atletas y deportistas. Prevención de lesiones, rehabilitación y optimización del rendimiento.</p>
+      <span class="sc-tag">Alto rendimiento</span>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🧘</div>
+      <div class="sc-name">Terapia Manual</div>
+      <p class="sc-desc">Técnicas manuales especializadas para aliviar tensiones, mejorar movilidad y liberar puntos gatillo.</p>
+      <span class="sc-tag">Sin medicamentos</span>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🧠</div>
+      <div class="sc-name">Fisioterapia Neurológica</div>
+      <p class="sc-desc">Rehabilitación para pacientes con secuelas neurológicas. Recupera funciones y calidad de vida.</p>
+      <span class="sc-tag">Especializado</span>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">💆</div>
+      <div class="sc-name">Masoterapia</div>
+      <p class="sc-desc">Masajes terapéuticos profesionales para alivio del estrés, contracturas y tensión muscular acumulada.</p>
+      <span class="sc-tag">Relajación total</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process" id="proceso">
+  <div class="process-inner">
+    <div>
+      <div class="section-label">Cómo funciona</div>
+      <h2 class="section-h">Tu camino hacia<br>la recuperación</h2>
+      <p style="color:var(--gray); font-size:0.95rem; line-height:1.7; margin:16px 0 40px;">
+        Un proceso claro, humano y completamente personalizado para que logres tus objetivos de salud.
+      </p>
+      <div class="process-steps">
+        <div class="step active">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Consulta inicial gratuita</div>
+            <p class="step-desc">Conversamos sobre tu condición y objetivos. Sin compromiso.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Evaluación completa</div>
+            <p class="step-desc">Diagnóstico funcional detallado para entender tu caso.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Plan personalizado</div>
+            <p class="step-desc">Diseñamos un tratamiento específico para ti y tus metas.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Seguimiento continuo</div>
+            <p class="step-desc">Ajustamos el tratamiento según tu evolución semana a semana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-visual">
+      <span class="pv-icon">🎯</span>
+      <div class="pv-title">Tratamiento 100% personalizado</div>
+      <p class="pv-sub">No existe un protocolo único. Cada paciente recibe un plan diseñado específicamente para su cuerpo y sus objetivos.</p>
+      <div class="pv-chips">
+        <span class="pv-chip">✅ Sin listas de espera largas</span>
+        <span class="pv-chip">📱 Agenda por WhatsApp</span>
+        <span class="pv-chip">🏆 5 estrellas en Google</span>
+        <span class="pv-chip">💪 Resultados comprobados</span>
+        <span class="pv-chip">🎓 Fisioterapeuta certificada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="reviews" id="reseñas">
+  <div class="reviews-header">
+    <div class="section-label">Testimonios</div>
+    <h2 class="section-h">Lo que dicen<br>nuestros pacientes</h2>
+    <p>52 personas recuperaron su calidad de vida. Aquí cuentan su experiencia.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Paola es increíble. Llegué con un dolor de espalda que no me dejaba dormir y en 4 sesiones mejoré muchísimo. Muy profesional y humana."</p>
+      <div class="rc-author">
+        <div class="rc-avatar">👩</div>
+        <div>
+          <div class="rc-name">Valentina M.</div>
+          <div class="rc-source">Reseña en Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Me recuperé de una lesión de rodilla antes de lo esperado. El tratamiento fue muy completo y el seguimiento excelente. 100% recomendada."</p>
+      <div class="rc-author">
+        <div class="rc-avatar">🧑</div>
+        <div>
+          <div class="rc-name">Andrés P.</div>
+          <div class="rc-source">Reseña en Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Llevaba meses con cervicalgia y ya no sabía qué hacer. Paola me explicó todo claramente y el resultado fue mejor de lo que esperaba."</p>
+      <div class="rc-author">
+        <div class="rc-avatar">👩</div>
+        <div>
+          <div class="rc-name">Carolina R.</div>
+          <div class="rc-source">Reseña en Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="google-strip">
+    <div class="gs-left">
+      <div class="gs-icon">⭐</div>
+      <div>
+        <div class="gs-rating">5.0</div>
+        <div class="gs-stars">★★★★★</div>
+        <div class="gs-count">52 reseñas verificadas en Google</div>
+      </div>
+    </div>
+    <a href="https://wa.me/573042233234" class="btn-primary">💬 Consulta gratuita por WhatsApp</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <div class="section-label" style="color:var(--teal-light); justify-content:center;">¿Listo para empezar?</div>
+    <h2>Agenda hoy tu<br>primera consulta</h2>
+    <p>La primera consulta es completamente gratuita. Sin compromisos, solo resultados.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/573042233234" class="btn-wa">💬 WhatsApp directo</a>
+      <a href="tel:+573042233234" class="btn-white">📞 Llamar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="fb-name">CASS Fisioterapia</div>
+      <span class="fb-sub">Paola Ramírez · Bogotá, Colombia</span>
+      <p class="fb-desc">Fisioterapia profesional y personalizada. Tu recuperación es nuestra prioridad. 5 estrellas en Google, con 52 pacientes que ya confían en nosotros.</p>
+      <div class="footer-social">
+        <a href="#" class="fs-icon" title="Instagram">📷</a>
+        <a href="#" class="fs-icon" title="Facebook">👥</a>
+        <a href="#" class="fs-icon" title="TikTok">🎵</a>
+        <a href="https://wa.me/573042233234" class="fs-icon" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Servicios</h4>
+      <ul>
+        <li>Fisioterapia Ortopédica</li>
+        <li>Electroterapia</li>
+        <li>Fisioterapia Deportiva</li>
+        <li>Terapia Manual</li>
+        <li>Masoterapia</li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573042233234">💬 WhatsApp</a></li>
+        <li><a href="tel:+573042233234">📞 +57 304 223 3234</a></li>
+        <li>📍 Bogotá, Colombia</li>
+        <li>🕐 Lun–Sáb: 8am–6pm</li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Información</h4>
+      <ul>
+        <li>Primera consulta gratis</li>
+        <li>Sin lista de espera</li>
+        <li>Agenda por WhatsApp</li>
+        <li>Atención personalizada</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 CASS Fisioterapia · Paola Ramírez · Todos los derechos reservados</span>
+    <span style="color:rgba(10,158,138,0.4);">Bogotá · Colombia</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/573042233234" class="wa-float" title="WhatsApp">💬</a>
+
+</body>
+</html>
